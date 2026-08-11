@@ -2,7 +2,8 @@
 # SISTEMA DE GESTÃO DE ESTOQUE E COMPRAS
 # ==========================================
 
-# Base de dados (Escopo global do script)
+# Base de dados (Escopo global do script
+
 estoque = [
     {"id": 1, "nome": "Notebook", "preco": 3500.0, "qtd": 5},
     {"id": 2, "nome": "Mouse", "preco": 80.0, "qtd": 15},
@@ -27,6 +28,15 @@ while executando:
     
     opcao = input("\nEscolha uma opção: ")
 
+
+
+
+# Faria uma função pra realizar os prints, onde eu chamaria ela de "Menu Principal" diminuindo o codigo e deixando mais facil a reutilização
+
+
+
+
+
     # --- Opção 1: Listar Produtos ---
     if opcao == "1":
         print("\n--- PRODUTOS DISPONÍVEIS ---")
@@ -35,6 +45,19 @@ while executando:
         else:
             for item in estoque:
                 print(f"ID: {item['id']} | Nome: {item['nome']} | Preço: R$ {item['preco']:.2f} | Estq: {item['qtd']}")
+
+
+
+
+#Faria uma função para cada uma das opções, então faria um if apenas para saber o numero, e chamaria a função baseado naquele numero
+
+
+
+
+#Nessa primeira faria uma função para aparecer a tabela, e deixaria o resto do comigo mais similar como já está
+
+
+
 
     # --- Opção 2: Adicionar Produto ao Carrinho ---
     elif opcao == "2":
@@ -45,13 +68,26 @@ while executando:
         if id_busca.isdigit():
             id_busca = int(id_busca)
             produto_encontrado = None
-            
+
+
+
+            #função de validação do numero
+
+
+
             # Busca manual no estoque
             for item in estoque:
                 if item["id"] == id_busca:
                     produto_encontrado = item
                     break
+
+
+
+                    #Função para buscar manual
             
+
+
+
             if produto_encontrado:
                 qtd_desejada = input(f"Quantidade desejada de '{produto_encontrado['nome']}': ")
                 if qtd_desejada.isdigit():
@@ -61,6 +97,10 @@ while executando:
                         # Atualiza estoque e adiciona ao carrinho
                         produto_encontrado["qtd"] -= qtd_desejada
                         
+
+#função de adicionar no carrinho
+
+
                         # Verifica se já está no carrinho para somar a quantidade
                         no_carrinho = False
                         for item_c in carrinho:
@@ -69,6 +109,11 @@ while executando:
                                 no_carrinho = True
                                 break
                         
+
+
+#função de verificação do carrinho
+
+
                         if not no_carrinho:
                             carrinho.append({
                                 "id": produto_encontrado["id"],
@@ -110,9 +155,23 @@ while executando:
                 except ValueError:
                     print("Valor inválido. Mantendo taxa padrão de 5%.")
             
+
+
+
             valor_imposto = subtotal * taxa_aplicada
             total_final = subtotal + valor_imposto
             
+
+
+
+
+#Função para fazer o calculo dos itens e somar com as taxas que ele utilizaria
+
+
+
+
+
+
             print("-" * 30)
             print(f"Subtotal: R$ {subtotal:.2f}")
             print(f"Taxa ({taxa_aplicada * 100:.1f}%): R$ {valor_imposto:.2f}")
@@ -141,6 +200,11 @@ while executando:
                     "preco": preco_novo,
                     "qtd": qtd_nova
                 })
+
+
+#Função para cadastro do produto desejado
+
+
                 print(f"Produto '{nome_novo}' cadastrado com sucesso! ID: {novo_id}")
             else:
                 print("Erro: Dados inválidos para o produto.")
@@ -154,3 +218,7 @@ while executando:
 
     else:
         print("\nOpção inválida! Tente novamente.")
+        
+
+
+        #Como o Sair é apenas um encerramento do sistema, não vi necessidade de uma função pra isso
