@@ -15,6 +15,9 @@ taxa_imposto_padrao = 0.05  # 5% de taxa padrão
 
 executando = True
 
+id_busca = int
+produto_encontrado = none
+
 while executando:
     # --- Exibição do Menu Principal ---
     print("\n" + "=" * 30)
@@ -29,14 +32,27 @@ while executando:
     opcao = input("\nEscolha uma opção: ")
 
 
-
+#=============================================================================================
 
 # Faria uma função pra realizar os prints, onde eu chamaria ela de "Menu Principal" diminuindo o codigo e deixando mais facil a reutilização
 
+opcao = "Nada"
 
+def escolha(opcao):
+    
+print("\n" + "=" * 30)
+    print("      SISTEMA DE ESTOQUE      ")
+    print("=" * 30)
+    print("1. Listar Produtos")
+    print("2. Adicionar ao Carrinho")
+    print("3. Exibir Carrinho e Total")
+    print("4. Cadastrar Novo Produto")
+    print("0. Sair")
+   global opcao = input("\nEscolha uma opção: ")
 
+#=================================================================================================
 
-
+    opcao = input("\nEscolha uma opção: ")
     # --- Opção 1: Listar Produtos ---
     if opcao == "1":
         print("\n--- PRODUTOS DISPONÍVEIS ---")
@@ -46,8 +62,7 @@ while executando:
             for item in estoque:
                 print(f"ID: {item['id']} | Nome: {item['nome']} | Preço: R$ {item['preco']:.2f} | Estq: {item['qtd']}")
 
-
-
+#=============================================================================================
 
 #Faria uma função para cada uma das opções, então faria um if apenas para saber o numero, e chamaria a função baseado naquele numero
 
@@ -56,6 +71,17 @@ while executando:
 
 #Nessa primeira faria uma função para aparecer a tabela, e deixaria o resto do comigo mais similar como já está
 
+if opcao == "1":
+
+    def numero1()
+        print("\n--- PRODUTOS DISPONÍVEIS ---")
+        if not estoque:
+            print("Estoque vazio.")
+        else:
+            for item in estoque:
+                print(f"ID: {item['id']} | Nome: {item['nome']} | Preço: R$ {item['preco']:.2f} | Estq: {item['qtd']}")
+
+#=================================================================================================
 
 
 
@@ -68,11 +94,6 @@ while executando:
         if id_busca.isdigit():
             id_busca = int(id_busca)
             produto_encontrado = None
-
-
-
-            #função de validação do numero
-
 
 
             # Busca manual no estoque
@@ -131,6 +152,76 @@ while executando:
                 print("Erro: Produto não encontrado.")
         else:
             print("Erro: ID deve ser um número inteiro.")
+
+            #========================================================================================
+            #função de validação do numero
+
+ def numero2()
+        print("\n--- ADICIONAR AO CARRINHO ---")
+       global id_busca = input("Digite o ID do produto: ")
+        
+        # Validação simples se é número
+        if id_busca.isdigit():
+          global  id_busca = int(id_busca)
+           global produto_encontrado = None
+
+            # Busca manual no estoque
+            for item in estoque:
+                if item["id"] == id_busca:
+                    produto_encontrado = item
+                    break
+
+
+                    #Função para buscar manual
+        
+
+
+            if produto_encontrado:
+                qtd_desejada = input(f"Quantidade desejada de '{produto_encontrado['nome']}': ")
+                if qtd_desejada.isdigit():
+                    qtd_desejada = int(qtd_desejada)
+                    
+                    if qtd_desejada > 0 and qtd_desejada <= produto_encontrado["qtd"]:
+                        # Atualiza estoque e adiciona ao carrinho
+                        produto_encontrado["qtd"] -= qtd_desejada
+                        
+
+#função de adicionar no carrinho
+
+
+                        # Verifica se já está no carrinho para somar a quantidade
+                        no_carrinho = False
+                        for item_c in carrinho:
+                            if item_c["id"] == produto_encontrado["id"]:
+                                item_c["qtd"] += qtd_desejada
+                                no_carrinho = True
+                                break
+                        
+
+
+#função de verificação do carrinho
+
+
+                        if not no_carrinho:
+                            carrinho.append({
+                                "id": produto_encontrado["id"],
+                                "nome": produto_encontrado["nome"],
+                                "preco": produto_encontrado["preco"],
+                                "qtd": qtd_desejada
+                            })
+                        
+                        print(f"Sucesso: {qtd_desejada}x '{produto_encontrado['nome']}' adicionado(s) ao carrinho!")
+                    else:
+                        print("Erro: Quantidade indisponível no estoque.")
+                else:
+                    print("Erro: Quantidade inválida.")
+            else:
+                print("Erro: Produto não encontrado.")
+        else:
+            print("Erro: ID deve ser um número inteiro.")
+
+
+#=======================================================================================
 
     # --- Opção 3: Exibir Carrinho e Calcular Total ---
     elif opcao == "3":

@@ -8,3 +8,4 @@ def calcular_desconto(a, b):
 
 calcular_desconto(5, 20)
 print(desconto) 
+
